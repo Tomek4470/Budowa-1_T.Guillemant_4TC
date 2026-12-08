@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Threading;
 
@@ -12,6 +13,7 @@ public partial class MainWindow : Window
     private int _remainingSeconds;
     private int _elapsedSeconds;
     private int _completedCycles;
+    private readonly List<string> _history = new();
 
     public MainWindow()
     {
@@ -106,6 +108,8 @@ public partial class MainWindow : Window
             _isRunning = false;
             _isWorkPhase = true;
             _completedCycles++;
+            _history.Add($"{DateTime.Now:HH:mm} — cykl {_completedCycles}");
+            HistoryList.ItemsSource = _history.ToArray();
             _remainingSeconds = GetDurationSeconds(isWorkPhase: true);
             StartPauseButton.Content = "Rozpocznij";
             StatusText.Text = "Cykl ukończony. Gotowy do pracy.";
